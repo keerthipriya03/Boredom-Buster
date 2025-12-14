@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- <link rel="stylesheet" href="/styles/main.css"> -->
+  <title>I'm Bored</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Background */
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #333;
+    }
+
+    /* Container */
+    .container {
+      background: #fff;
+      padding: 2.5rem;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 600px;
+      animation: slideUp 0.8s ease;
+    }
+
+    /* Heading */
+    h1 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #444;
+      animation: fadeDown 0.8s ease;
+    }
+
+    /* Form */
+    .form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-select {
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-select:focus {
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+    }
+
+    /* Button */
+    .form-submit {
+      padding: 0.6rem 1.5rem;
+      border-radius: 8px;
+      border: none;
+      background: #667eea;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .form-submit:hover {
+      background: #5a6fe0;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      justify-content: center;
+    }
+
+    .card-item {
+      background: linear-gradient(135deg, #fdfbfb, #ebedee);
+      padding: 1.5rem;
+      border-radius: 14px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+    }
+
+    .card-item:hover {
+      transform: scale(1.03);
+    }
+
+    /* Card content */
+    .card-activity {
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .card-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    /* Error */
+    .tag-error {
+      background: #ffdddd;
+      color: #a70000;
+      padding: 0.8rem;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 0.6s ease;
+    }
+
+    .shake {
+      animation: shake 0.4s ease;
+    }
+
+    /* Keyframes */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      50% { transform: translateX(4px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Let's find something for you to do ✌️</h1>
+
+    <form action="/" id="form" class="form" method="POST">
+      <select name="type" class="form-select">
+        <option value="" data-display="Select">Random type</option>
+        <option value="education">Education</option>
+        <option value="charity">Charity</option>
+        <option value="recreational">Recreational</option>
+        <option value="relaxation">Relaxation</option>
+        <option value="busywork">Busywork</option>
+        <option value="social">Social</option>
+        <option value="diy">DIY</option>
+        <option value="music">Music</option>
+      </select>
+      <select name="participants" class="form-select">
+        <option value="">Any number of people</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+      </select>
+      <button type="submit" class="form-submit">Go</button>
+    </form>
+    <section id="cards" class="cards">
+      <% if(locals.data) {%>
+      <article class="card-item">
+        <h2 class="card-activity">
+          <!-- Show Activity -->
+            <%=data.activity %>
+        </h2>
+        <div class="card-info">
+          <span class="card-type">
+            <!-- Show Activity type -->
+            <%=data.type%>
+          </span>
+          <span class="card-participants">
+            <!-- participants: Show participant number -->
+            participants: <%= data.participants%>
+            <span class="card-number"></span>
+          </span>
+        </div>
+      </article>
+      <% }%>
+
+      <% if(locals.error) { %>
+      <div id="tag-error" class="tag-error">
+        <!-- Show any errors that were sent from the backend -->
+            <%=error%>
+      </div>
+      <% } %>
+
+    </section>
+  </div>
+
+</body>
+
+</html>
